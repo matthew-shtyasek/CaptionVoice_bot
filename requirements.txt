@@ -1,0 +1,7 @@
+pyyaml==6.0.2
+aiogram==3.21.0
+pillow==11.3.0
+httpx==0.28.1
+faststream[redis]==0.5.48
+redis>=4.2
+pyi18n==1.0.1
