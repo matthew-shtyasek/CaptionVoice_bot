@@ -1,5 +1,4 @@
 from functools import lru_cache
-import logging
 
 from app_settings import get_config_value
 

@@ -1,5 +1,4 @@
 import asyncio
-import logging
 import os
 import base64
 import json
@@ -11,8 +10,6 @@ from faststream.redis.parser import BinaryMessageFormatV1
 from languages import get_user_lang, set_user_lang
 from i18n import t, get_langs, get_lang_name_map
 import redis.asyncio as aioredis
-
-logging.basicConfig(level=logging.INFO)
 
 BOT_TOKEN = os.getenv('BOT_TOKEN')
 bot = Bot(token=BOT_TOKEN)
@@ -70,7 +67,6 @@ async def ask_lang(message: types.Message):
 
 @dp.message(F.text.in_([*get_lang_name_map().values(), *get_lang_name_map().keys()]))
 async def set_lang(message: types.Message):
-    logging.info(get_lang_name_map())
     lang = get_lang_name_map()[message.text.lower()]
     await set_user_lang(message.from_user.id, lang)
     await message.answer(
